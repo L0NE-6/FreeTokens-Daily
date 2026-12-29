@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.0 - 2026-12-29
+
+- Synced the AIHOT inventory from 65 to 54 entries (TRAE daily check-in now 50 credits, CodeArts daily 50, new PhanthyWork and 商汤 daily entries, and removed retired campaigns).
+- Fixed AStudio coverage matching after the provider was renamed to 讯飞 AStudio (still maps to AStudio-Daily).
+- Added 商汤 daily 300 credits coverage to Raccoon-Daily.
+- Updated README counts, translated guides, inventory snapshots, and regression tests (existing_repo 9, manual 8, quota_or_free_api 37).
+
 ## v1.2.0 - 2026-11-27
 
 - Synced the AIHOT inventory from 61 to 65 entries.

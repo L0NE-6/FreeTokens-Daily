@@ -47,6 +47,20 @@ class SyncInventoryTests(unittest.TestCase):
             ),
         )
         self.assertEqual(
+            ("existing_repo", "AStudio-Daily"),
+            sync_inventory.coverage_of(
+                "讯飞 AStudio",
+                "讯飞 AStudio 体验版每天登录领 100 积分",
+            ),
+        )
+        self.assertEqual(
+            ("existing_repo", "Raccoon-Daily"),
+            sync_inventory.coverage_of(
+                "商汤 小浣熊 ",
+                "商汤小浣熊免费版每天领 300 积分",
+            ),
+        )
+        self.assertEqual(
             "manual",
             sync_inventory.coverage_of(
                 "硅基流动",
@@ -76,19 +90,19 @@ class SyncInventoryTests(unittest.TestCase):
         self.assertEqual("existing_repo", items[1]["coverage"])
         self.assertEqual("MobileClaw-Daily", items[1]["coverage_target"])
 
-    def test_current_inventory_has_65_items_and_expected_categories(self):
+    def test_current_inventory_has_54_items_and_expected_categories(self):
         path = ROOT / "inventory.json"
         if not path.exists():
             self.skipTest("inventory.json has not been generated")
         payload = json.loads(path.read_text(encoding="utf-8"))
 
-        self.assertEqual(65, payload["count"])
-        self.assertEqual(65, len(payload["items"]))
+        self.assertEqual(54, payload["count"])
+        self.assertEqual(54, len(payload["items"]))
         counts = payload["coverage_counts"]
         self.assertEqual(0, counts.get("bundled", 0))
-        self.assertEqual(17, counts["existing_repo"])
+        self.assertEqual(9, counts["existing_repo"])
         self.assertEqual(0, counts.get("implementable_todo", 0))
-        self.assertEqual(11, counts["manual"])
+        self.assertEqual(8, counts["manual"])
         self.assertEqual(37, counts["quota_or_free_api"])
 
 
